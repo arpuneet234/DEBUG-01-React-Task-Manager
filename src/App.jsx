@@ -26,6 +26,7 @@ const money = (value) =>
 
 export default function App() {
   const [items, setItems] = useState(initialData);
+  const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -51,6 +52,20 @@ export default function App() {
           : item,
       ),
     );
+  }
+  function addTask(e) {
+    e.preventDefault();
+    if (!title.trim()) return; // 1. khali ho to ruk jao
+
+    const newTask = {
+      id: Date.now(), // har baar alag id
+      title: title.trim(),
+      status: "todo",
+      priority: "Medium",
+    };
+
+    setItems([...items, newTask]); // 2. purane + naya
+    setTitle(""); // 3. box khali
   }
   function removeItem(id) {
     setItems(items.filter((item) => item.id !== id));
@@ -89,6 +104,14 @@ export default function App() {
         <p>State updates, task completion, and event handling</p>
       </header>
       <section className="panel">
+        <form onSubmit={addTask}>
+          <input
+            placeholder="New task..."
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <button type="submit">Add</button>
+        </form>
         <div className="toolbar">
           <input
             aria-label="Search"
