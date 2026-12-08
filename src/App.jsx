@@ -47,7 +47,7 @@ export default function App() {
     setItems(
       items.map((item) =>
         item.id === id
-          ? { ...item, status: item.status === "done" ? "done" : "todo" }
+          ? { ...item, status: item.status === "done" ? "todo" : "done" }
           : item,
       ),
     );
